@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Green House Dashboard</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">
+        <div class="logo" aria-hidden="true"></div>
+        <div>
+          <div class="title">Green House</div>
+          <div class="subtitle">Realtime moisture monitoring</div>
+        </div>
+      </div>
+      <div class="status">
+        <div class="pill" id="serialPill">Serial: <span id="serialText">connecting…</span></div>
+        <div class="pill">Update: <span id="updateText">—</span></div>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="panel">
+        <h2>Moisture (3 zones)</h2>
+        <div class="chartWrap">
+          <canvas id="barChart" height="130"></canvas>
+        </div>
+        <div class="legend">
+          <div class="legendItem"><span class="dot dot-ok"></span> OK</div>
+          <div class="legendItem"><span class="dot dot-dry"></span> Dry (LED + buzzer in AUTO)</div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>Controls</h2>
+        <div class="controls">
+          <div class="controlRow">
+            <label class="toggle">
+              <input type="checkbox" id="autoToggle" checked />
+              <span class="track"></span>
+              <span class="labelText">AUTO control (LEDs + buzzer)</span>
+            </label>
+          </div>
+          <div class="controlRow">
+            <label class="toggle">
+              <input type="checkbox" id="buzzerToggle" checked />
+              <span class="track"></span>
+              <span class="labelText">Buzzer enabled</span>
+            </label>
+          </div>
+          <div class="divider"></div>
+
+          <div class="zonesControls" id="zonesControls">
+            <!-- populated by app.js -->
+          </div>
+
+          <div class="hint">
+            Tip: If your sensor values behave “backwards”, enable <b>Invert</b> for that zone.
+          </div>
+        </div>
+      </section>
+
+      <section class="panel wide">
+        <h2>Zone status</h2>
+        <div class="zones" id="zones">
+          <!-- populated by app.js -->
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span>Theme: agriculture / greenhouse</span>
+      <span class="sep">•</span>
+      <span>UNO → USB Serial → Dashboard</span>
+    </footer>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>
+
